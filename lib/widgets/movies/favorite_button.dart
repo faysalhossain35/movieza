@@ -10,9 +10,13 @@ class FavoriteButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: () {
-        getIt<NavigationService>().showSnackbar("Movie is added to Favorite");
+        // TODO: Implement the favorite logic
       },
-      icon: Icon(AppIcons.favoriteOutLineRounded, size: 20),
+      icon: Icon(
+        AppIcons.favoriteOutLineRounded,
+        color: null, // isFavorite ? Colors.red : null,
+        size: 20,
+      ),
     );
   }
 }

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movieza/contants/api_constants.dart';
+import 'package:movieza/contants/app_constant.dart';
 import 'package:movieza/contants/app_icons.dart';
+import 'package:movieza/contants/assets_path.dart';
 import 'package:movieza/models/movies_model.dart';
 import 'package:movieza/screens/movie_details_screen.dart';
 import 'package:movieza/services/init_getit.dart';
@@ -10,8 +12,12 @@ import 'package:movieza/widgets/movies/favorite_button.dart';
 import 'package:movieza/widgets/movies/genres_widget.dart';
 
 class MoviesWidget extends StatelessWidget {
-  const MoviesWidget({super.key, required this.movieModel});
-  final MovieModel movieModel;
+  const MoviesWidget({
+    super.key,
+    // required this.movieModel
+  });
+
+  // final MovieModel movieModel;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -22,9 +28,7 @@ class MoviesWidget extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(12.0),
           onTap: () {
-            getIt<NavigationService>().navigate(
-              MovieDetailsScreen(movieModel: movieModel),
-            );
+            getIt<NavigationService>().navigate(const MovieDetailsScreen());
           },
           child: Padding(
             padding: const EdgeInsets.all(8.0),
@@ -33,14 +37,11 @@ class MoviesWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Hero(
-                    tag: movieModel.id,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12.0),
-                      child: CachedImageWidget(
-                        imgUrl:
-                            "${ApiConstants.imageBaseUrl}/w500/${movieModel.backdropPath}",
-                      ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12.0),
+                    child: CachedImageWidget(
+                      imgUrl: AssetsPath.movieImage,
+                      // "https://image.tmdb.org/t/p/w500/${movieModel.backdropPath}",
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -48,29 +49,26 @@ class MoviesWidget extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          movieModel.title,
-                          style: const TextStyle(
+                        const Text(
+                          'movieModel.originalTitle',
+                          style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 10),
-                        Row(
+                        const Row(
                           children: [
-                            const Icon(
-                              Icons.star,
-                              color: Colors.amber,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              "${movieModel.voteAverage.toStringAsFixed(1)}/10",
-                            ),
+                            Icon(Icons.star, color: Colors.amber, size: 20),
+                            SizedBox(width: 5),
+                            Text("0.8/10"),
+                            //"${movieModel.voteAverage.toStringAsFixed(1)}/10"),
                           ],
                         ),
                         const SizedBox(height: 10),
-                        GenresWidget(movieModel: movieModel),
+                        const GenresWidget(
+                          // movieModel: movieModel,
+                        ),
                         Row(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -81,12 +79,14 @@ class MoviesWidget extends StatelessWidget {
                               color: Theme.of(context).colorScheme.secondary,
                             ),
                             const SizedBox(width: 5),
-                            Text(
-                              movieModel.releaseDate,
-                              style: const TextStyle(color: Colors.grey),
+                            const Text(
+                              'movieModel.releaseDate',
+                              style: TextStyle(color: Colors.grey),
                             ),
                             const Spacer(),
-                            FavoriteButton(),
+                            const FavoriteButton(
+                              // movieModel: movieModel,
+                            ),
                           ],
                         ),
                       ],

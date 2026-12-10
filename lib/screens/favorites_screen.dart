@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movieza/contants/app_icons.dart';
+import 'package:movieza/widgets/movies/movies_widget.dart';
 
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
@@ -13,21 +14,18 @@ class _MoviesScreenState extends State<FavoritesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Favorites Movies"),
+        title: const Text("Favorite Movies"),
         actions: [
           IconButton(
             onPressed: () {},
-            icon: Icon(AppIcons.delete, color: Colors.red),
+            icon: const Icon(AppIcons.delete, color: Colors.red),
           ),
         ],
       ),
       body: ListView.builder(
         itemCount: 10,
         itemBuilder: (context, index) {
-          return Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text("Favorite Movie $index"),
-          );
+          return const MoviesWidget(); //const Text("data");
         },
       ),
     );

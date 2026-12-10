@@ -4,20 +4,19 @@ import 'package:movieza/models/movies_model.dart';
 import 'package:movieza/utils/genre_utils.dart';
 
 class GenresWidget extends StatelessWidget {
-  const GenresWidget({super.key, required this.movieModel});
-
-  final MovieModel movieModel;
+  const GenresWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    List<MoviesGenre> movieGenre = GenreUtils.moviesGenresNames(
-      movieModel.genreIds,
+    List<MoviesGenre> moviesGenre = GenreUtils.moviesGenresNames(
+      [],
+      // movieModel.genreIds
     );
     return Wrap(
       children: List.generate(
-        movieGenre.length,
+        moviesGenre.length,
         (index) =>
-            chipWidget(genreName: movieGenre[index].name, context: context),
+            chipWidget(genreName: moviesGenre[index].name, context: context),
       ),
     );
   }
@@ -31,7 +30,7 @@ class GenresWidget extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(30),
-          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.2),
+          color: Theme.of(context).colorScheme.surface.withOpacity(0.2),
           border: Border.all(color: Theme.of(context).colorScheme.surface),
         ),
         child: Padding(

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movieza/contants/api_constants.dart';
+import 'package:movieza/contants/assets_path.dart';
 import 'package:movieza/models/movies_model.dart';
 import 'package:movieza/widgets/cached_image_widget.dart';
 import 'package:movieza/widgets/movies/favorite_button.dart';
@@ -8,11 +9,11 @@ import 'package:movieza/widgets/movies/genres_widget.dart';
 class MovieDetailsScreen extends StatelessWidget {
   const MovieDetailsScreen({
     super.key,
-    required this.movieModel,
+    //required this.movieModel,
     // required this.movieModel
   });
 
-  final MovieModel movieModel;
+  //final MovieModel movieModel;
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
@@ -20,15 +21,12 @@ class MovieDetailsScreen extends StatelessWidget {
       body: SafeArea(
         child: Stack(
           children: [
-            Hero(
-              tag: movieModel.id,
-              child: SizedBox(
-                height: size.height * 0.45,
-                width: double.infinity,
-                child: CachedImageWidget(
-                  imgUrl:
-                      "${ApiConstants.imageBaseUrl}/w500/${movieModel.backdropPath}",
-                ),
+            SizedBox(
+              height: size.height * 0.45,
+              width: double.infinity,
+              child: const CachedImageWidget(
+                imgUrl: AssetsPath.movieImage,
+                // "https://image.tmdb.org/t/p/w500/${movieModel.backdropPath}",
               ),
             ),
             SingleChildScrollView(
@@ -37,7 +35,7 @@ class MovieDetailsScreen extends StatelessWidget {
                 children: [
                   SizedBox(
                     height: size.height * 0.4,
-                    //child: Container(color: Colors.red),
+                    // child: Container(color: Colors.red,),
                   ),
                   Stack(
                     children: [
@@ -45,14 +43,14 @@ class MovieDetailsScreen extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 25),
                         child: Material(
                           borderRadius: BorderRadius.circular(20),
-                          child: Padding(
+                          child: const Padding(
                             padding: EdgeInsets.all(16.0),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 SizedBox(height: 25),
                                 Text(
-                                  movieModel.title,
+                                  'movieModel.title',
                                   maxLines: 2,
                                   style: TextStyle(
                                     // color: Theme.of(context).textSelectionColor,
@@ -70,21 +68,22 @@ class MovieDetailsScreen extends StatelessWidget {
                                       size: 20,
                                     ),
                                     SizedBox(width: 5),
-                                    Text(
-                                      "${movieModel.voteAverage.toStringAsFixed(1)}/10",
-                                    ),
+                                    Text("8/10"),
+                                    //"${movieModel.voteAverage.toStringAsFixed(1)}/10"),
                                     Spacer(),
                                     Text(
-                                      movieModel.releaseDate,
+                                      'movieModel.releaseDate',
                                       style: TextStyle(color: Colors.grey),
                                     ),
                                   ],
                                 ),
                                 SizedBox(height: 10),
-                                GenresWidget(movieModel: movieModel),
+                                GenresWidget(
+                                  // movieModel: movieModel,
+                                ),
                                 SizedBox(height: 15),
                                 Text(
-                                  movieModel.overview,
+                                  'movieModel.overview',
                                   textAlign: TextAlign.justify,
                                   style: TextStyle(fontSize: 18.0),
                                 ),
@@ -97,7 +96,6 @@ class MovieDetailsScreen extends StatelessWidget {
                         alignment: Alignment.center,
                         child: Container(
                           decoration: BoxDecoration(
-                            //color: Colors.amber,
                             color: Theme.of(context).cardColor,
                             shape: BoxShape.circle,
                           ),

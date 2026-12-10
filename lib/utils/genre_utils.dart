@@ -4,7 +4,8 @@ import 'package:movieza/services/init_getit.dart';
 
 class GenreUtils {
   static List<MoviesGenre> moviesGenresNames(List<int> genreIds) {
-    final cachedGeneres = getIt<MoviesRepository>().cachedGenres;
+    final moviesRepository = getIt<MoviesRepository>();
+    final cachedGeneres = [];
     List<MoviesGenre> genresName = [];
     for (var genreId in genreIds) {
       var genre = cachedGeneres.firstWhere(
