@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movieza/contants/app_theme.dart';
 import 'package:movieza/screens/movies_screen.dart';
-import 'package:movieza/screens/splash_screen.dart';
 import 'package:movieza/services/init_getit.dart';
 import 'package:movieza/services/navigation_service.dart';
 

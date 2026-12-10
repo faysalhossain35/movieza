@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movieza/models/movies_genres.dart';
-import 'package:movieza/models/movies_model.dart';
+
 import 'package:movieza/utils/genre_utils.dart';
 
 class GenresWidget extends StatelessWidget {
