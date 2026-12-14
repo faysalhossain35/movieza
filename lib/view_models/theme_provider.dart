@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:movieza/contants/app_theme.dart';
+import 'package:movieza/constants/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeProvider with ChangeNotifier {

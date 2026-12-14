@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movieza/contants/app_icons.dart';
+import 'package:movieza/constants/app_icons.dart';
 import 'package:movieza/view_models/favorite_provider.dart';
 import 'package:movieza/widgets/movies/movies_widget.dart';
 import 'package:provider/provider.dart';

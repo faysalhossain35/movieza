@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:movieza/contants/app_icons.dart';
-import 'package:movieza/contants/app_theme.dart';
+import 'package:movieza/constants/app_icons.dart';
+import 'package:movieza/constants/app_theme.dart';
 import 'package:movieza/screens/favorites_screen.dart';
 import 'package:movieza/services/init_getit.dart';
 import 'package:movieza/services/navigation_service.dart';
@@ -18,8 +18,6 @@ class MoviesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     //final themeProvider = Provider.of<ThemeProvider>(context);
 
-    debugPrint("Build1");
-
     return Scaffold(
       appBar: AppBar(
         title: const Text("Popular Movies"),
@@ -34,7 +32,6 @@ class MoviesScreen extends StatelessWidget {
           ),
           Consumer<ThemeProvider>(
             builder: (context, themeProvider, child) {
-              debugPrint("Build2");
               return IconButton(
                 onPressed: () async {
                   // final List<MovieModel> movies = await getIt<ApiService>().fetchMovies();

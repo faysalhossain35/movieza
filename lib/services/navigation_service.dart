@@ -29,6 +29,7 @@ class NavigationService {
     final context = navigatorKey.currentContext!;
     ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
     final snackbarWidget = SnackBar(
+      duration: Duration(seconds: 1),
       content: Text(message, style: TextStyle(color: Colors.white)),
     );
 

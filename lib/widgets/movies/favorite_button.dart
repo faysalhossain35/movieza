@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movieza/contants/app_icons.dart';
+import 'package:movieza/constants/app_icons.dart';
 import 'package:movieza/models/movies_model.dart';
+import 'package:movieza/services/init_getit.dart';
+import 'package:movieza/services/navigation_service.dart';
 import 'package:movieza/view_models/favorite_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -15,6 +17,15 @@ class FavoriteButton extends StatelessWidget {
         return IconButton(
           onPressed: () {
             favoriteProvider.addOrRemoveFromFavorites(movieModel);
+            if (favoriteProvider.isFavorite(movieModel)) {
+              getIt<NavigationService>().showSnackbar(
+                "Movie added to Favorite!",
+              );
+            } else {
+              getIt<NavigationService>().showSnackbar(
+                "Movie removed from Favorite!",
+              );
+            }
           },
           icon: Icon(
             favoriteProvider.isFavorite(movieModel)
