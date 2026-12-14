@@ -1,9 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'package:movieza/constants/app_icons.dart';
-import 'package:movieza/constants/assets_path.dart';
 import 'package:movieza/models/movies_model.dart';
-
 import 'package:movieza/screens/movie_details_screen.dart';
 import 'package:movieza/services/init_getit.dart';
 import 'package:movieza/services/navigation_service.dart';

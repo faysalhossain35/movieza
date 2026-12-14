@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:movieza/constants/app_icons.dart';
 import 'package:movieza/constants/app_theme.dart';

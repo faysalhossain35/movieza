@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movieza/repository/movies_repo.dart';
 import 'package:movieza/screens/movies_screen.dart';
 import 'package:movieza/services/init_getit.dart';
 import 'package:movieza/services/navigation_service.dart';
