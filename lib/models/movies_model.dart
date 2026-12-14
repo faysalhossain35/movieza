@@ -1,6 +1,8 @@
 //import 'package:movieza/contants/genres_category.dart';
 
-class MovieModel {
+import 'package:material_ui/material_ui.dart';
+
+class MovieModel with ChangeNotifier {
   bool adult;
   String backdropPath;
   List<int> genreIds;

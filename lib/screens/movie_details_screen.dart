@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:movieza/contants/assets_path.dart';
+import 'package:movieza/models/movies_model.dart';
 
 import 'package:movieza/widgets/cached_image_widget.dart';
 import 'package:movieza/widgets/movies/favorite_button.dart';
 import 'package:movieza/widgets/movies/genres_widget.dart';
+import 'package:provider/provider.dart';
 
 class MovieDetailsScreen extends StatelessWidget {
   const MovieDetailsScreen({
@@ -16,17 +18,21 @@ class MovieDetailsScreen extends StatelessWidget {
   //final MovieModel movieModel;
   @override
   Widget build(BuildContext context) {
+    final movieModelProvider = Provider.of<MovieModel>(context);
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       body: SafeArea(
         child: Stack(
           children: [
-            SizedBox(
-              height: size.height * 0.45,
-              width: double.infinity,
-              child: const CachedImageWidget(
-                imgUrl: AssetsPath.movieImage,
-                // "https://image.tmdb.org/t/p/w500/${movieModel.backdropPath}",
+            Hero(
+              tag: movieModelProvider.id,
+              child: SizedBox(
+                height: size.height * 0.45,
+                width: double.infinity,
+                child: CachedImageWidget(
+                  imgUrl:
+                      "https://image.tmdb.org/t/p/w500/${movieModelProvider.backdropPath}",
+                ),
               ),
             ),
             SingleChildScrollView(
@@ -43,49 +49,51 @@ class MovieDetailsScreen extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 25),
                         child: Material(
                           borderRadius: BorderRadius.circular(20),
-                          child: const Padding(
-                            padding: EdgeInsets.all(16.0),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                SizedBox(height: 25),
+                                const SizedBox(height: 25),
                                 Text(
-                                  'movieModel.title',
+                                  movieModelProvider.title,
                                   maxLines: 2,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     // color: Theme.of(context).textSelectionColor,
                                     fontSize: 28.0,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                SizedBox(height: 8),
-                                SizedBox(height: 5.0),
+                                const SizedBox(height: 8),
+                                const SizedBox(height: 5.0),
                                 Row(
                                   children: [
-                                    Icon(
+                                    const Icon(
                                       Icons.star,
                                       color: Colors.amber,
                                       size: 20,
                                     ),
-                                    SizedBox(width: 5),
-                                    Text("8/10"),
-                                    //"${movieModel.voteAverage.toStringAsFixed(1)}/10"),
-                                    Spacer(),
+                                    const SizedBox(width: 5),
                                     Text(
-                                      'movieModel.releaseDate',
-                                      style: TextStyle(color: Colors.grey),
+                                      "${movieModelProvider.voteAverage.toStringAsFixed(1)}/10",
+                                    ),
+                                    //"${movieModelProvider.voteAverage.toStringAsFixed(1)}/10"),
+                                    const Spacer(),
+                                    Text(
+                                      movieModelProvider.releaseDate,
+                                      style: const TextStyle(
+                                        color: Colors.grey,
+                                      ),
                                     ),
                                   ],
                                 ),
-                                SizedBox(height: 10),
-                                GenresWidget(
-                                  // movieModel: movieModel,
-                                ),
-                                SizedBox(height: 15),
+                                const SizedBox(height: 10),
+                                GenresWidget(movieModel: movieModelProvider),
+                                const SizedBox(height: 15),
                                 Text(
-                                  'movieModel.overview',
+                                  movieModelProvider.overview,
                                   textAlign: TextAlign.justify,
-                                  style: TextStyle(fontSize: 18.0),
+                                  style: const TextStyle(fontSize: 18.0),
                                 ),
                               ],
                             ),
@@ -99,10 +107,10 @@ class MovieDetailsScreen extends StatelessWidget {
                             color: Theme.of(context).cardColor,
                             shape: BoxShape.circle,
                           ),
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.all(6.0),
                             child: FavoriteButton(
-                              // movieModel: movieModel,
+                              movieModel: movieModelProvider,
                             ),
                           ),
                         ),

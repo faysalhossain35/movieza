@@ -1,16 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movieza/models/movies_genres.dart';
+import 'package:movieza/models/movies_model.dart';
 
 import 'package:movieza/utils/genre_utils.dart';
 
 class GenresWidget extends StatelessWidget {
-  const GenresWidget({super.key});
+  const GenresWidget({super.key, required this.movieModel});
+
+  final MovieModel movieModel;
 
   @override
   Widget build(BuildContext context) {
     List<MoviesGenre> moviesGenre = GenreUtils.moviesGenresNames(
-      [],
-      // movieModel.genreIds
+      movieModel.genreIds,
+      context,
     );
     return Wrap(
       children: List.generate(

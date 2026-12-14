@@ -3,65 +3,64 @@ import 'package:movieza/repository/movies_repo.dart';
 import 'package:movieza/screens/movies_screen.dart';
 import 'package:movieza/services/init_getit.dart';
 import 'package:movieza/services/navigation_service.dart';
+import 'package:movieza/view_models/favorite_provider.dart';
+import 'package:movieza/view_models/movie_provider.dart';
 import 'package:movieza/widgets/app_error_widget.dart';
+import 'package:provider/provider.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
-  @override
-  State<SplashScreen> createState() => _SplashScreenState();
-}
-
-class _SplashScreenState extends State<SplashScreen> {
-  bool _isLoading = true;
-  String _errorMessage = '';
-  final _moviesRepository = getIt<MoviesRepository>();
-
-  Future<void> _loadData() async {
-    setState(() {
-      _isLoading = true;
-      _errorMessage = '';
+  Future<void> _loadData(BuildContext context) async {
+    await Future.microtask(() async {
+      if (!context.mounted) return;
+      await Provider.of<FavoriteProvider>(
+        context,
+        listen: false,
+      ).loadFavorites();
+      if (!context.mounted) return;
+      await Provider.of<MovieProvider>(context, listen: false).getMovies();
     });
-    try {
-      await _moviesRepository.fetchGenres();
-      await getIt<NavigationService>().navigateReplace(const MoviesScreen());
-      setState(() {
-        _isLoading = false;
-      });
-    } catch (error) {
-      setState(() {
-        _isLoading = false;
-        _errorMessage = error.toString();
-      });
-    } finally {
-      setState(() {
-        _isLoading = false;
-      });
-    }
+
+    // WidgetsBinding.instance.addPostFrameCallback((_) async {
+    //   Provider.of<MovieProvider>(context, listen: false).getMovies();
+    // });
   }
 
-  @override
-  initState() {
-    super.initState();
-    _loadData();
-  }
-
+  // @override
   @override
   Widget build(BuildContext context) {
+    final moviesProvider = Provider.of<MovieProvider>(context, listen: false);
+
     return Scaffold(
-      body: _isLoading
-          ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text("Loading...", style: TextStyle(fontSize: 20)),
-                  SizedBox(height: 20),
-                  CircularProgressIndicator.adaptive(),
-                ],
-              ),
-            )
-          : AppErrorWidget(errorText: _errorMessage, retryFunction: _loadData),
+      body: FutureBuilder(
+        future: _loadData(context),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator.adaptive());
+          } else if (snapshot.hasError) {
+            if (moviesProvider.genresList.isNotEmpty) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                getIt<NavigationService>().navigateReplace(MoviesScreen());
+              });
+            }
+            return Provider.of<MovieProvider>(context).isLoading
+                ? const Center(child: CircularProgressIndicator.adaptive())
+                : AppErrorWidget(
+                    errorText: snapshot.error.toString(),
+                    retryFunction: () async {
+                      await _loadData(context);
+                    },
+                  );
+          } else {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              getIt<NavigationService>().navigateReplace(MoviesScreen());
+            });
+
+            return SizedBox.shrink();
+          }
+        },
+      ),
     );
   }
 }
