@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:movieza/contants/api_constants.dart';
+import 'package:movieza/constants/api_constants.dart';
 import 'package:movieza/models/movies_genres.dart';
 import 'package:movieza/models/movies_model.dart';
 

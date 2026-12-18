@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:movieza/contants/app_icons.dart';
-import 'package:movieza/contants/assets_path.dart';
+import 'package:movieza/constants/app_icons.dart';
+import 'package:movieza/constants/assets_path.dart';
 
 import 'package:movieza/screens/movie_details_screen.dart';
 import 'package:movieza/services/init_getit.dart';
