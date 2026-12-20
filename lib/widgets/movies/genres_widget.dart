@@ -1,16 +1,20 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movieza/models/movies_genres.dart';
+import 'package:movieza/models/movies_model.dart';
 
 import 'package:movieza/utils/genre_utils.dart';
 
-class GenresWidget extends StatelessWidget {
-  const GenresWidget({super.key});
+class GenresWidget extends ConsumerWidget {
+  const GenresWidget({super.key, required this.movieModel});
+
+  final MovieModel movieModel;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     List<MoviesGenre> moviesGenre = GenreUtils.moviesGenresNames(
-      [],
-      // movieModel.genreIds
+      movieModel.genreIds,
+      ref,
     );
     return Wrap(
       children: List.generate(
@@ -30,7 +34,8 @@ class GenresWidget extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(30),
-          color: Theme.of(context).colorScheme.surface.withOpacity(0.2),
+          color: Colors.lightBlueAccent.shade100,
+          //color: Theme.of(context).colorScheme.surface.withValues(alpha: 20),
           border: Border.all(color: Theme.of(context).colorScheme.surface),
         ),
         child: Padding(

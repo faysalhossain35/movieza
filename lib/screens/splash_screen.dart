@@ -1,67 +1,46 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:movieza/repository/movies_repo.dart';
 import 'package:movieza/screens/movies_screen.dart';
 import 'package:movieza/services/init_getit.dart';
 import 'package:movieza/services/navigation_service.dart';
+import 'package:movieza/view_models/favorites/favorites_provider.dart';
+import 'package:movieza/view_models/movies/movies_provider.dart';
 import 'package:movieza/widgets/app_error_widget.dart';
 
-class SplashScreen extends StatefulWidget {
+final intializationProvider = FutureProvider.autoDispose<void>((ref) async {
+  ref.keepAlive();
+
+  await Future.microtask(() async {
+    await ref.read(favoritesProvider.notifier).loadFavorites();
+    await ref.read(moviesProvider.notifier).getMovies();
+  });
+});
+
+class SplashScreen extends ConsumerWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
-}
-
-class _SplashScreenState extends State<SplashScreen> {
-  bool _isLoading = true;
-  String _errorMessage = '';
-  final _moviesRepository = getIt<MoviesRepository>();
-
-  Future<void> _loadData() async {
-    setState(() {
-      _isLoading = true;
-      _errorMessage = '';
-    });
-    try {
-      await _moviesRepository.fetchGenres();
-      await getIt<NavigationService>().navigateReplace(const MoviesScreen());
-      setState(() {
-        _isLoading = false;
-      });
-    } catch (error) {
-      setState(() {
-        _isLoading = false;
-        _errorMessage = error.toString();
-      });
-    } finally {
-      setState(() {
-        _isLoading = false;
-      });
-    }
-  }
-
-  @override
-  initState() {
-    super.initState();
-    _loadData();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final initWatch = ref.watch(intializationProvider);
     return Scaffold(
-      body: _isLoading
-          ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text("Loading...", style: TextStyle(fontSize: 20)),
-                  SizedBox(height: 20),
-                  CircularProgressIndicator.adaptive(),
-                ],
-              ),
-            )
-          : AppErrorWidget(errorText: _errorMessage, retryFunction: _loadData),
+      body: initWatch.when(
+        data: (_) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            getIt<NavigationService>().navigateReplace(const MoviesScreen());
+          });
+
+          return const SizedBox.shrink();
+        },
+        error: (error, _) {
+          return AppErrorWidget(
+            errorText: error.toString(),
+            retryFunction: () => ref.refresh(intializationProvider),
+          );
+        },
+        loading: () {
+          return Center(child: const CircularProgressIndicator.adaptive());
+        },
+      ),
     );
   }
 }
